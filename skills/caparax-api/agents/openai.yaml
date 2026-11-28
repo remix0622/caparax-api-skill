@@ -1,0 +1,4 @@
+interface:
+  display_name: "Caparax API"
+  short_description: "搜尋與下載共享建議書、生成建議書及操作 CRM"
+  default_prompt: "使用 $caparax-api 依授權範圍處理 Caparax 案件。"
