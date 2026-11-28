@@ -1,0 +1,9 @@
+{
+  "name": "caparax-api",
+  "version": "1.0.0",
+  "description": "用自然語言搜尋 Caparax 共享建議書、下載核准原檔、生成建議書與操作已授權的 CRM 資料。",
+  "author": { "name": "Caparax" },
+  "homepage": "https://github.com/remix0622/caparax-api-skill",
+  "repository": "https://github.com/remix0622/caparax-api-skill",
+  "skills": "./skills/"
+}

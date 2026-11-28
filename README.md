@@ -14,20 +14,37 @@
 
 ## 安裝到 Claude Code
 
-[下載 v1.0.0 ZIP](https://github.com/remix0622/caparax-api-skill/releases/download/v1.0.0/caparax-api-v1.0.0.zip)，解壓後將整個 `caparax-api` 資料夾放到下列其中一處。放好後，`SKILL.md` 應直接位於 `caparax-api/` 下。
-
-| 使用範圍 | 安裝位置 |
-| --- | --- |
-| 個人所有專案 | `~/.claude/skills/caparax-api/` |
-| 單一專案 | 專案根目錄下的 `.claude/skills/caparax-api/` |
-
-依下方說明設定金鑰，從能讀取該環境變數的終端機啟動 Claude Code，再輸入：
+在 Claude Code 裡輸入這一行（需 Claude Code 2.1.275 以上）：
 
 ```text
-/caparax-api 查詢 /me，告訴我有沒有搜尋和下載共享建議書的權限。
+/plugin install caparax-api --marketplace remix0622/caparax-api-skill
 ```
 
-[Claude Code 官方安裝與呼叫說明](https://code.claude.com/docs/en/skills)
+或在終端機執行：
+
+```sh
+claude plugin install caparax-api --marketplace remix0622/caparax-api-skill
+```
+
+裝好後設定金鑰（見下方「連接自己的 Caparax 帳號」），重新開啟 Claude Code，輸入：
+
+```text
+/caparax-api:caparax-api 查詢 /me，告訴我有沒有搜尋和下載共享建議書的權限。
+```
+
+之後也可以直接用自然語言要求，例如「用 caparax-api 找安達傳承守創豐成的建議書」。日後更新：`/plugin update caparax-api`。
+
+<details>
+<summary>手動安裝（不使用 plugin）</summary>
+
+```sh
+curl -fsSL -o /tmp/caparax-api.zip https://github.com/remix0622/caparax-api-skill/releases/download/v1.0.0/caparax-api-v1.0.0.zip \
+  && unzip -o /tmp/caparax-api.zip -d ~/.claude/skills/
+```
+
+只想裝在單一專案時，把 `~/.claude/skills/` 換成專案根目錄的 `.claude/skills/`。手動安裝的呼叫方式是 `/caparax-api`。[Claude Code Skills 官方說明](https://code.claude.com/docs/en/skills)
+
+</details>
 
 ## 在 Claude 網頁版上傳
 
@@ -38,6 +55,12 @@
 ## 連接自己的 Caparax 帳號
 
 在 Caparax 的「帳號設定 → 帳號安全 → API 與整合」建立 API Key。將完整金鑰存入執行環境的秘密設定，以 `CAPARAX_API_KEY` 環境變數提供給 Codex 或 Claude Code。只有 Key 獲授權的功能與資料可供使用。
+
+在自己的 Mac 上用 Claude Code 時，最簡單的做法是寫進 shell 設定檔，之後每次開終端機都會自動帶入：
+
+```sh
+echo 'export CAPARAX_API_KEY="貼上你的金鑰"' >> ~/.zshrc && source ~/.zshrc
+```
 
 先在 Codex 確認連線：
 

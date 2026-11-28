@@ -1,0 +1,12 @@
+{
+  "name": "caparax",
+  "owner": { "name": "Caparax" },
+  "plugins": [
+    {
+      "name": "caparax-api",
+      "source": "./",
+      "description": "Caparax 整合 API：共享建議書搜尋與下載、建議書生成、CRM 操作。",
+      "version": "1.0.0"
+    }
+  ]
+}
