@@ -5,8 +5,8 @@
     {
       "name": "caparax-api",
       "source": "./",
-      "description": "Caparax 整合 API：共享建議書搜尋與下載、建議書生成、CRM 操作。",
-      "version": "1.0.0"
+      "description": "Caparax 整合 API：共享建議書搜尋與下載、建議書生成、產品數值查詢、CRM 查詢與修改。",
+      "version": "1.1.0"
     }
   ]
 }
